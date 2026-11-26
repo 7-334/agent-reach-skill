@@ -30,6 +30,14 @@ python -m pip install -r requirements.txt
 
 ## 安装技能
 
+推荐直接把下面这句话发给 Codex，由它按 [安装指南](install.md) 检查环境、安装依赖和技能并执行验证：
+
+```text
+帮我安装 Agent Reach 扩展技能：https://raw.githubusercontent.com/7-334/agent-reach-skill/main/install.md
+```
+
+以下为手动安装说明。
+
 把本仓库的 `agent-reach` 文件夹复制到 `~/.agents/skills/agent-reach`。如果已有同名技能，先备份，再合并本地修改。上游 `agent-reach setup/update` 可能覆盖技能，更新后需检查扩展是否保留。
 
 从技能目录运行（保持上述 Python 环境已激活）：
@@ -43,6 +51,8 @@ python -X utf8 ./scripts/read_page.py '完整小红书笔记分享链接' --back
 分享链接应保留原始查询参数。每次调用创建独立结果目录。详见 [技能主文件](agent-reach/SKILL.md)、[公众号搜索](agent-reach/references/wechat-search.md)、[小红书读取](agent-reach/references/xiaohongshu-reading.md)。
 
 ## 验证
+
+以下命令从**仓库根目录**执行，且 `python` 必须指向已安装本仓库依赖的环境。若测试已安装的技能，请将 `-s` 后的路径替换为该技能 `scripts` 文件夹的绝对路径。
 
 ```powershell
 python -X utf8 -m unittest discover -s agent-reach/scripts -p 'test_*.py' -v
